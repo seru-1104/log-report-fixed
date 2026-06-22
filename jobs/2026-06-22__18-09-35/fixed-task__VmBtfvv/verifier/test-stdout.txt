@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 6 items
+
+tests/test_output.py ...F..                                              [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_total_requests ______________________________
+
+    def test_total_requests():
+        """total_requests must equal the number of log lines."""
+        data = json.loads(REPORT_PATH.read_text())
+        exp = _expected()
+>       assert data["total_requests"] == exp["total_requests"], (
+            f"total_requests: got {data['total_requests']}, expected {exp['total_requests']}"
+        )
+E       AssertionError: total_requests: got 999, expected 6
+E       assert 999 == 6
+
+tests/test_output.py:65: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_output.py::test_report_exists
+PASSED tests/test_output.py::test_report_is_valid_json
+PASSED tests/test_output.py::test_report_schema
+PASSED tests/test_output.py::test_unique_ips
+PASSED tests/test_output.py::test_top_path
+FAILED tests/test_output.py::test_total_requests - AssertionError: total_requ...
+========================= 1 failed, 5 passed in 0.03s ==========================

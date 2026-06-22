@@ -1,0 +1,24 @@
+Skipping image OS validation for hb__fixed-task: docker inspect returned 1
+Collecting main service artifacts
+Failed to download artifact '/app/report.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "C:\Users\seruk\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+    ...<3 lines>...
+    )
+  File "C:\Users\seruk\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 721, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "C:\Users\seruk\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 706, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "C:\Users\seruk\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 56, in download_file
+    await self._env._run_docker_compose_command(
+    ...<2 lines>...
+    )
+  File "C:\Users\seruk\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 419, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment fixed-task. Command: docker compose --project-name fixed-task__jmqaetr --project-directory C:\Users\seruk\Downloads\log-report-fixed\fixed-task\environment -f C:\Users\seruk\AppData\Local\Temp\tmpi81ou8n9\fixed-task__JmQAeTR-docker-compose-resources.json -f C:\Users\seruk\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\seruk\AppData\Local\Temp\tmpphvbhe84\docker-compose-mounts.json cp main:/app/report.json jobs\2026-06-22__18-03-53\fixed-task__JmQAeTR\artifacts\app\report.json. Return code: 1. Stdout:  fixed-task__jmqaetr-main-1 Copying fixed-task__jmqaetr-main-1:/app/report.json to jobs\2026-06-22__18-03-53\fixed-task__JmQAeTR\artifacts\app\report.json
+Error response from daemon: Could not find the file /app/report.json in container 5e47cc36fba20656c7803ba61dabb8b7149d0e1f85e080690b6ee5285817d749
+. Stderr: None. 
+Skipping image OS validation for hb__fixed-task: docker inspect returned 1

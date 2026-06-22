@@ -1,0 +1,77 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 6,
+            "passed": 5,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1782166189.8194892,
+            "stop": 1782166189.846694
+        },
+        "tests": [
+            {
+                "name": "test_output.py::test_report_exists",
+                "status": "passed",
+                "duration": 0.00037122199864825234,
+                "start": 1782166189.834721,
+                "stop": 1782166189.8355281,
+                "retries": 0,
+                "file_path": "test_output.py"
+            },
+            {
+                "name": "test_output.py::test_report_is_valid_json",
+                "status": "passed",
+                "duration": 0.00026894700022239704,
+                "start": 1782166189.8356662,
+                "stop": 1782166189.8362243,
+                "retries": 0,
+                "file_path": "test_output.py"
+            },
+            {
+                "name": "test_output.py::test_report_schema",
+                "status": "passed",
+                "duration": 0.00024359999952139333,
+                "start": 1782166189.8363445,
+                "stop": 1782166189.836859,
+                "retries": 0,
+                "file_path": "test_output.py"
+            },
+            {
+                "name": "test_output.py::test_total_requests",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0005721900015487336,
+                "start": 1782166189.8369749,
+                "stop": 1782166189.8442788,
+                "retries": 0,
+                "file_path": "test_output.py",
+                "trace": "def test_total_requests():\n        \"\"\"total_requests must equal the number of log lines.\"\"\"\n        data = json.loads(REPORT_PATH.read_text())\n        exp = _expected()\n>       assert data[\"total_requests\"] == exp[\"total_requests\"], (\n            f\"total_requests: got {data['total_requests']}, expected {exp['total_requests']}\"\n        )\nE       AssertionError: total_requests: got 999, expected 6\nE       assert 999 == 6\n\ntests/test_output.py:65: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_output.py::test_unique_ips",
+                "status": "passed",
+                "duration": 0.00030456500098807737,
+                "start": 1782166189.8444064,
+                "stop": 1782166189.845095,
+                "retries": 0,
+                "file_path": "test_output.py"
+            },
+            {
+                "name": "test_output.py::test_top_path",
+                "status": "passed",
+                "duration": 0.0004528739991656039,
+                "start": 1782166189.845215,
+                "stop": 1782166189.8461473,
+                "retries": 0,
+                "file_path": "test_output.py"
+            }
+        ]
+    }
+}
